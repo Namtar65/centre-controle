@@ -97,7 +97,7 @@ Le paquet installe tout dans le système, droits udev compris : rien à copier �
 | [INTEGRER.md](rust-panneau-de-controle/INTEGRER.md) | Utiliser le cœur dans une autre suite logicielle (Rust, JSON, autre langage) |
 | [CONTRIBUER.md](rust-panneau-de-controle/CONTRIBUER.md) | Forker, ajouter une marque, personnaliser « À propos », règles des crédits |
 | [WINDOWS.md](rust-panneau-de-controle/WINDOWS.md) | Pistes pour une future version Windows (non commencée) |
-| [ENVOYER-SUR-GITHUB.md](ENVOYER-SUR-GITHUB.md) | Mettre le dossier en ligne sur GitHub |
+
 
 ## Contenu du dépôt
 
