@@ -1,0 +1,9 @@
+post_install() {
+    echo ">> Centre de contrôle installé."
+    echo ">> Pour pouvoir changer les modes sans mot de passe, ajoute-toi au groupe « power » :"
+    echo "     sudo usermod -aG power \$USER"
+    echo ">> puis ferme et rouvre ta session."
+}
+post_upgrade() {
+    :
+}

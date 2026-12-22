@@ -1,0 +1,17 @@
+  centre-controle                      ouvre la fenêtre et l'icône près de l'horloge
+  centre-controle --cache              démarre réduit près de l'horloge (démarrage de session)
+  centre-controle etat [--json]        état complet dans le terminal (ou en JSON pour un autre programme)
+  centre-controle materiel [--json]    ce qui a été détecté sur cette machine
+  centre-controle mode <m>             silencieux | equilibre | performance | gmode | frais | manuel
+                                       (seulement ceux que la machine propose : voir « materiel »)
+  centre-controle basculer-g           G-mode ↔ mode d'avant, avec notification
+  centre-controle boost <cpu> <gpu>    boost des ventilateurs en % (passe en mode manuel)
+  centre-controle turbo on|off         turbo du processeur
+  centre-controle clavier <effet> [RRGGBB] [RRGGBB]   statique | respiration | fondu | eteint
+  centre-controle luminosite <0-100>   luminosité du clavier
+  centre-controle luminosite-suivante  100 % → 50 % → éteint (touche Fn+F7)
+  centre-controle bluetooth            allume / éteint le Bluetooth (touche Fn+F1)
+  sudo centre-controle memoire         relève une fois la marque et la taille des barrettes
+  centre-controle --capture F.png      capture de la fenêtre (aperçu)
+
+mod notif;
