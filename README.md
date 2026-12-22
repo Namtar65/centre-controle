@@ -1,6 +1,6 @@
 # Centre de contrôle — version Rust (rust-panneau-de-controle)
 
-Ce dossier contient l'application actuelle. La présentation complète et l'installation pour chaque distribution sont dans le [README du dépôt](../README.md).
+La présentation complète et l'installation pour chaque distribution sont dans le [README du dépôt](../README.md).
 
 > Code écrit par Claude (IA d'Anthropic) sur l'idée de Namtar helioskia, pas à la main. Projet non maintenu, forks bienvenus. Voir [NOTICE](../NOTICE).
 
