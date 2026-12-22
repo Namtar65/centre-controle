@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# Centre de contrôle — écrit par Claude (IA d'Anthropic) sur l'idée de Namtar helioskia. Voir NOTICE.
+# Donne au groupe « power » le droit de changer les profils d'énergie et le boost des ventilateurs,
+# sans programme qui tourne en root. Valable pour toutes les marques : chaque ligne ne s'applique
+# que si le pilote correspondant existe sur la machine.
+# Installation : sudo cp ce fichier dans /etc/udev/rules.d/ puis
+#   sudo udevadm control --reload && sudo udevadm trigger  (ou lance installer.sh, qui affiche les commandes)
+
+# Profils d'énergie du noyau (Dell, Alienware, Lenovo, HP, Asus, Acer, MSI… noyau 6.14+)
+SUBSYSTEM=="platform-profile", RUN+="/bin/sh -c 'chgrp power /sys%p/profile && chmod g+w /sys%p/profile'"
+# Boost des ventilateurs (pilote alienware-wmi, Dell G-series et Alienware)
+SUBSYSTEM=="hwmon", ATTR{name}=="alienware_wmi", RUN+="/bin/sh -c 'chgrp power /sys%p/fan*_boost && chmod g+w /sys%p/fan*_boost'"
+# Contrôleur du clavier rétroéclairé Alienware AW-ELC (187c:0551) : accès pour l'utilisateur connecté
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="187c", ATTRS{idProduct}=="0551", MODE="0660", TAG+="uaccess"
+# Touche G (Fn+F9) des Dell : lecture du clavier interne « AT Translated Set 2 »
+# (il ne porte que les touches spéciales ; la frappe passe par le clavier HID)
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="AT Translated Set 2 keyboard", ATTR{[dmi/id]sys_vendor}=="Dell*", TAG+="uaccess"
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="AT Translated Set 2 keyboard", ATTR{[dmi/id]sys_vendor}=="Alienware*", TAG+="uaccess"

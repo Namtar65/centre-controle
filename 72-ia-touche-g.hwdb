@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+# Centre de contrôle — écrit par Claude (IA d'Anthropic) sur l'idée de Namtar helioskia. Voir NOTICE.
+# Centre de contrôle : la touche G (Fn+F9) du Dell G16 envoie « KEY_PERFORMANCE », que KDE ne sait pas utiliser comme raccourci.
+# On la transforme en F17 ; le Centre de contrôle la lit directement sur le clavier interne et bascule le G-mode.
+# Installation : sudo cp ce fichier dans /etc/udev/hwdb.d/ puis
+#   sudo systemd-hwdb update && sudo udevadm trigger --subsystem-match=input --action=change
+evdev:atkbd:dmi:bvn*:bvr*:bd*:svnDellInc.:pnDellG167630:*
+ KEYBOARD_KEY_68=f17
